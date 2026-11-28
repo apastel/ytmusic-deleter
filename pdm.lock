@@ -1311,8 +1311,8 @@ files = [
 
 [[package]]
 name = "sentry-sdk"
-version = "2.75.0"
-requires_python = ">=3.6"
+version = "3.0.1"
+requires_python = ">=3.7"
 summary = "Python client for Sentry (https://sentry.io)"
 groups = ["gui"]
 marker = "python_version >= \"3.10\" and python_version < \"3.16\""
@@ -1321,8 +1321,8 @@ dependencies = [
     "urllib3>=1.26.11",
 ]
 files = [
-    {file = "sentry_sdk-2.75.0-py3-none-any.whl", hash = "sha256:9a10e97de2cbd42ad7e4a6e02a0d5af19de9811eb02445077d41ba14c08e170c"},
-    {file = "sentry_sdk-2.75.0.tar.gz", hash = "sha256:c38ac2d4b2435c11da821e173bb9d9088c98f41ae92f559ce0e424170a8e1a29"},
+    {file = "sentry_sdk-3.0.1-py3-none-any.whl", hash = "sha256:feb0c131d2e497842e968f13363ef5f065f61d2517be005328766bc00e28e4b8"},
+    {file = "sentry_sdk-3.0.1.tar.gz", hash = "sha256:f70e3b7e789e2bfbb8d5614615037ab73303647aa7f782cc442452c6289696d7"},
 ]
 
 [[package]]
