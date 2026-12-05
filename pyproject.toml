@@ -57,7 +57,7 @@ source = "scm"
 [dependency-groups]
 gui = [
     "PySide6>=6.10.1",
-    "sentry-sdk>=2.54.0",
+    "sentry-sdk>=3.0.0",
     "pyinstaller>=6.19.0",
 ]
 lint = [

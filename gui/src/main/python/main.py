@@ -43,6 +43,7 @@ from PySide6.QtWidgets import QMessageBox
 from PySide6.QtWidgets import QProxyStyle
 from PySide6.QtWidgets import QStyle
 from report_preview_dialog import DebugReportPreviewDialog
+from sentry_sdk.integrations.logging import LoggingIntegration
 from settings_dialog import SettingsDialog
 from ytmusic_deleter import common
 from ytmusic_deleter.cli import configure_logging
@@ -772,6 +773,7 @@ class AppContext:
                 dsn=PUBLIC_SETTINGS.sentry_dsn,
                 release=PUBLIC_SETTINGS.version,
                 environment="production",
+                integrations=[LoggingIntegration(event_level=logging.ERROR)],
                 before_send=self.window.add_debug_context_to_sentry_event,
             )
 

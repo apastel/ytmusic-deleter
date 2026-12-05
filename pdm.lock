@@ -5,7 +5,7 @@
 groups = ["default", "gui", "lint", "test"]
 strategy = ["inherit_metadata"]
 lock_version = "4.6.0"
-content_hash = "sha256:2957942949941f79c7c0d6a92cf51b8864dfa7cbc57bd551388a2112e85c55a9"
+content_hash = "sha256:409e7c002cb44ad6d8d6ff93565e0a0f71dfda2d49d4798f3b30d207ceafa77d"
 
 [[metadata.targets]]
 requires_python = ">=3.10,<3.16"
