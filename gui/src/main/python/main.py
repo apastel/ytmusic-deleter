@@ -27,9 +27,11 @@ from PySide6.QtCore import QEvent
 from PySide6.QtCore import QObject
 from PySide6.QtCore import QProcess
 from PySide6.QtCore import QRect
+from PySide6.QtCore import QRunnable
 from PySide6.QtCore import QSettings
 from PySide6.QtCore import Qt
 from PySide6.QtCore import QThread
+from PySide6.QtCore import QThreadPool
 from PySide6.QtCore import Signal
 from PySide6.QtCore import Slot
 from PySide6.QtGui import QIcon
@@ -47,9 +49,33 @@ from sentry_sdk.integrations.logging import LoggingIntegration
 from settings_dialog import SettingsDialog
 from ytmusic_deleter import common
 from ytmusic_deleter.cli import configure_logging
+from ytmusic_deleter.update_checker import check_for_update
 from ytmusicapi.auth.types import AuthType
 
 from common import APP_DATA_PATH
+
+RELEASES_URL = "https://github.com/apastel/ytmusic-deleter/releases"
+
+
+class UpdateCheckSignals(QObject):
+    update_available = Signal(str)
+
+
+class UpdateCheckTask(QRunnable):
+    def __init__(self, current_version, signals):
+        super().__init__()
+        self.current_version = current_version
+        self.signals = signals
+
+    @Slot()
+    def run(self):
+        try:
+            latest_version = check_for_update(self.current_version)
+        except (requests.RequestException, ValueError):
+            logging.exception("Failed to check for application updates.")
+            return
+        if latest_version:
+            self.signals.update_available.emit(latest_version)
 
 
 def get_resource_path(relative_path):
@@ -307,6 +333,11 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         self.message(f"GUI version: {PUBLIC_SETTINGS.version}")
         self.message(f"Log file path: {self.log_file_path}")
+
+        if self.check_updates_on_startup:
+            self.update_check_signals = UpdateCheckSignals(self)
+            self.update_check_signals.update_available.connect(self.show_update_available)
+            QThreadPool.globalInstance().start(UpdateCheckTask(PUBLIC_SETTINGS.version, self.update_check_signals))
 
     def eventFilter(self, obj, event):
         """Closes accountWidget when clicking outside of it."""
@@ -686,6 +717,9 @@ class MainWindow(QMainWindow, Ui_MainWindow):
     @Slot()
     def save_settings(self):
         self.settings.setValue("verbose_logging", self.settings_dialog.verboseCheckBox.isChecked())
+        self.settings.setValue(
+            "check_updates_on_startup", self.settings_dialog.checkUpdatesOnStartupCheckBox.isChecked()
+        )
         self.settings.setValue("oauth_enabled", self.settings_dialog.oauthCheckbox.isChecked())
         self.settings.setValue("client_id", self.settings_dialog.clientIdInput.text().strip())
         self.settings.setValue("client_secret", self.settings_dialog.clientSecretInput.text().strip())
@@ -697,6 +731,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.credential_dir = APP_DATA_PATH / "credentials"
         self.account_photo_dir = APP_DATA_PATH / "resources"
         self.verbose_logging = self.settings.value("verbose_logging", False, type=bool)
+        self.check_updates_on_startup = self.settings.value("check_updates_on_startup", True, type=bool)
         self.oauth_enabled = self.settings.value("oauth_enabled", False, type=bool)
         self.client_id = self.settings.value("client_id", "", type=str)
         self.client_secret = self.settings.value("client_secret", "", type=str)
@@ -705,6 +740,22 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.auth_file_path = Path(
             self.credential_dir / (common.OAUTH_FILENAME if self.oauth_enabled else common.BROWSER_FILENAME)
         )
+
+    @Slot(str)
+    def show_update_available(self, latest_version):
+        from html import escape
+
+        dialog = QMessageBox(self)
+        dialog.setIcon(QMessageBox.Icon.Information)
+        dialog.setWindowTitle("Update Available")
+        dialog.setText(
+            f"A new version ({escape(latest_version)}) is available.<br><br>"
+            f"<a href={RELEASES_URL!r}>View releases on GitHub</a>"
+        )
+        dialog.setTextFormat(Qt.TextFormat.RichText)
+        dialog.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)
+        dialog.setStandardButtons(QMessageBox.StandardButton.Ok)
+        dialog.exec()
 
     def on_report_issue_clicked(self):
         # Read the app log file

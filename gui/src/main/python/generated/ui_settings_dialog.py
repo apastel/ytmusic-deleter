@@ -3,7 +3,7 @@
 ################################################################################
 ## Form generated from reading UI file 'settings_dialog.ui'
 ##
-## Created by: Qt User Interface Compiler version 6.11.0
+## Created by: Qt User Interface Compiler version 6.12.1
 ##
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
 ################################################################################
@@ -24,7 +24,7 @@ class Ui_SettingsDialog(object):
         if not SettingsDialog.objectName():
             SettingsDialog.setObjectName(u"SettingsDialog")
         SettingsDialog.setWindowModality(Qt.WindowModality.ApplicationModal)
-        SettingsDialog.resize(497, 300)
+        SettingsDialog.resize(497, 310)
         self.buttonBox = QDialogButtonBox(SettingsDialog)
         self.buttonBox.setObjectName(u"buttonBox")
         self.buttonBox.setGeometry(QRect(390, 20, 81, 71))
@@ -38,15 +38,18 @@ class Ui_SettingsDialog(object):
         self.oauthCheckbox.setGeometry(QRect(30, 60, 151, 41))
         self.openDataDirButton = QPushButton(SettingsDialog)
         self.openDataDirButton.setObjectName(u"openDataDirButton")
-        self.openDataDirButton.setGeometry(QRect(400, 200, 91, 23))
+        self.openDataDirButton.setGeometry(QRect(400, 210, 91, 23))
         self.dataDirPathDisplay = QLineEdit(SettingsDialog)
         self.dataDirPathDisplay.setObjectName(u"dataDirPathDisplay")
         self.dataDirPathDisplay.setEnabled(False)
-        self.dataDirPathDisplay.setGeometry(QRect(50, 200, 341, 20))
+        self.dataDirPathDisplay.setGeometry(QRect(50, 210, 341, 20))
         self.dataDirPathDisplay.setReadOnly(True)
         self.dataDirLabel = QLabel(SettingsDialog)
         self.dataDirLabel.setObjectName(u"dataDirLabel")
-        self.dataDirLabel.setGeometry(QRect(50, 180, 331, 16))
+        self.dataDirLabel.setGeometry(QRect(50, 190, 331, 16))
+        self.checkUpdatesOnStartupCheckBox = QCheckBox(SettingsDialog)
+        self.checkUpdatesOnStartupCheckBox.setObjectName(u"checkUpdatesOnStartupCheckBox")
+        self.checkUpdatesOnStartupCheckBox.setGeometry(QRect(30, 155, 300, 31))
         self.verticalLayoutWidget = QWidget(SettingsDialog)
         self.verticalLayoutWidget.setObjectName(u"verticalLayoutWidget")
         self.verticalLayoutWidget.setGeometry(QRect(50, 100, 331, 52))
@@ -99,6 +102,7 @@ class Ui_SettingsDialog(object):
         self.oauthCheckbox.setText(QCoreApplication.translate("SettingsDialog", u"Enable OAuth login", None))
         self.openDataDirButton.setText(QCoreApplication.translate("SettingsDialog", u"Open Folder", None))
         self.dataDirLabel.setText(QCoreApplication.translate("SettingsDialog", u"App data directory: (logs and auth files are saved here)", None))
+        self.checkUpdatesOnStartupCheckBox.setText(QCoreApplication.translate("SettingsDialog", u"Check for Updates on startup", None))
         self.clientIdInput.setPlaceholderText(QCoreApplication.translate("SettingsDialog", u"client_id", None))
         self.clientSecretInput.setPlaceholderText(QCoreApplication.translate("SettingsDialog", u"client_secret", None))
         self.oauthInfoButton.setText(QCoreApplication.translate("SettingsDialog", u"...", None))
