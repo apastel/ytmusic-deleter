@@ -162,7 +162,12 @@ class RemoveDuplicatesDialog(QDialog, Ui_PlaylistSelectionDialog):
             if not items_to_remove:
                 return "No duplicate tracks were marked for deletion."
             total = len(items_to_remove)
-            if self.playlist.get("id") == "LM":
+            if self.playlist.get("id") == "LM" or (
+                # Liked Music has id: None so we have to key off the title unfortunately
+                # Use another attribute to make sure it's not a custom playlist named "Liked Music"
+                self.playlist.get("title") == "Liked Music"
+                and self.playlist.get("owned") is False
+            ):
                 for i, song in enumerate(items_to_remove, 1):
                     success = common.unlike_song(self.yt_auth, song)
                     if success:

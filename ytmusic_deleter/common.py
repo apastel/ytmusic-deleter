@@ -60,12 +60,13 @@ def strip_parentheticals(input_str: str) -> str:
 def can_edit_playlist(playlist: dict) -> bool:
     """
     Returns True if the user owns the playlist and therefore has permission to edit it.
-
-    In case Google changes this, we don't want this to break and prevent users from
-    at least attempting to remove duplicates, so this shall return True by default if
-    the ownership can't be determined
     """
-    return playlist.get("owned", True) or playlist.get("id") == "LM"
+    playlist_id = playlist.get("id")
+    return (
+        playlist.get("owned") is not False
+        or playlist_id == "LM"
+        or (playlist_id is None and playlist.get("title") == "Liked Music")
+    )
 
 
 def string_exists_in_dict(data: dict, search_string: str) -> bool:

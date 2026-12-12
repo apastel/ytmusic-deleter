@@ -519,10 +519,9 @@ def remove_duplicates(ctx: ActionContext, playlist_title, exact, fuzzy, score_cu
         return
     logging.info(f"Removing {len(items_to_remove)} tracks total.")
     playlist_id = playlist.get("id")
-    if not isinstance(playlist_id, str) or not playlist_id:
-        logging.error("Playlist ID is missing or invalid. Cannot remove duplicates.")
-        return
-    if playlist_id == "LM":
+    if playlist_id == "LM" or playlist_title == "Liked Music" and playlist.get("owned") is False:
+        # Liked Music has id: None so we have to key off the title unfortunately
+        # Use another attribute to make sure it's not a custom playlist named "Liked Music"
         for song in items_to_remove:
             success = common.unlike_song(yt_auth, song)
             logging.info(song)
