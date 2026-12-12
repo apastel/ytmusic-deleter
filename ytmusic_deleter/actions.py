@@ -258,7 +258,7 @@ def delete_playlists(ctx: ActionContext):
         playlist_id = playlist["playlistId"]
         playlist_title = playlist["title"]
 
-        if playlist_id in {"LM", "SE", "RDPN"}:
+        if playlist_id in {"LM", "SE", "RDPN", "SS"}:
             logging.info(f"Skipping auto playlist {playlist_title!r}")
             continue
 
